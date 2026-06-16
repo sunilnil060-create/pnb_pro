@@ -1,0 +1,458 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Druk PNB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <style>
+    :root {
+      --maroon: #7A1515;
+      --maroon-dark: #5A0E0E;
+      --maroon-light: #A62020;
+      --saffron: #E8720C;
+      --saffron-light: #F4921E;
+      --saffron-pale: #FEF3E8;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(180deg, var(--maroon-dark), #120404);
+      color: #fff;
+    }
+
+    .services-page {
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .services-section {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 24px 120px;
+      background: linear-gradient(180deg, rgba(18, 6, 6, 0.96), rgba(30, 9, 9, 0.94));
+      border-radius: 40px 40px 0 0;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+    }
+
+    .services-section::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 180px;
+      background: linear-gradient(0deg, rgba(18, 6, 6, 1), rgba(18, 6, 6, 0));
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-intro {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-intro .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 114, 12, 0.18);
+      background: rgba(232, 114, 12, 0.12);
+      color: #f4b34b;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-intro h2 {
+      margin: 24px auto 0;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      max-width: 760px;
+      color: #fff;
+    }
+
+    .section-intro p {
+      margin: 22px auto 0;
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .bank-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      border-radius: 40px 40px 12px 12px;
+      padding: 28px 22px 24px;
+      background: linear-gradient(135deg, var(--maroon-light) 0%, var(--maroon-dark) 60%, #3A0A0A 100%);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .bank-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.4);
+    }
+
+    .bank-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 30%);
+      pointer-events: none;
+    }
+
+    .card-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      top: -90px;
+      right: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 114, 12, 0.18), transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 22px;
+    }
+
+    .card-bank {
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .card-chip {
+      width: 46px;
+      height: 34px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-chip::before,
+    .card-chip::after {
+      content: '';
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+    }
+
+    .card-chip::before {
+      top: 10px;
+    }
+
+    .card-chip::after {
+      top: 20px;
+      width: 18px;
+    }
+
+    .card-number {
+      margin-bottom: 22px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      opacity: 0.78;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .detail-block {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.62;
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .card-network {
+      margin-left: auto;
+      justify-self: end;
+      font-size: 1.3rem;
+      font-weight: 800;
+      opacity: 0.86;
+      font-style: italic;
+    }
+
+    .service-name {
+      margin-top: 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8e6b0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-text {
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.75;
+      font-size: 0.88rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .link-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      color: #f4b34b;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s ease, gap 0.3s ease;
+    }
+
+    .link-sm:hover {
+      color: #fff;
+      gap: 12px;
+    }
+
+    /* =====================================================
+       BANKING PROMO ADS SLIDER — same as ads.html
+    ===================================================== */
+    
+
+
+    .bank-slide-one{
+      background:
+        linear-gradient(90deg, rgba(2,14,50,0.95), rgba(8,22,90,0.88)),
+        url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .bank-slide-two{
+      background:
+        linear-gradient(90deg, rgba(84,0,110,0.92), rgba(193,21,112,0.85)),
+        url('https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .bank-slide-three{
+      background:
+        linear-gradient(90deg, rgba(0,67,88,0.94), rgba(0,119,182,0.88)),
+        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .bank-pro-right{
+      width:34%;
+      position:relative;
+      z-index:5;
+    }
+
+  
+
+    @keyframes bankShineMove{
+      0%{ left:-400px; }
+      100%{ left:140%; }
+    }
+
+    
+
+   
+
+    @media (max-width: 760px) {
+      .services-section {
+        padding: 70px 20px 100px;
+      }
+      .card-details {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="services-page">
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-intro">
+        <span class="tag">Services</span>
+        <h2>Products and Services</h2>
+        <p>Premium card-style service offerings with the same Druk PNB theme as the homepage, now presented in a smooth bank-card layout.</p>
+      </div>
+
+      <div class="bank-grid">
+        <article class="bank-card">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="card-bank">DRUK PNB</span>
+            <span class="card-chip"></span>
+          </div>
+          <div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;4721</div>
+          <div class="card-details">
+            <div class="detail-block">
+              <span class="detail-label">Our Service</span>
+              <span class="detail-value">VISA Payments</span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Duration</span>
+              <span class="detail-value">24/7</span>
+            </div>
+          </div>
+          <span class="service-name">VISA Payments</span>
+          <p class="service-text">Fast global acceptance with premium security and a card-style experience that mirrors your bank theme.</p>
+          <a class="link-sm" href="#">Explore <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <article class="bank-card">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="card-bank">DRUK PNB</span>
+            <span class="card-chip"></span>
+          </div>
+          <div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2814</div>
+          <div class="card-details">
+            <div class="detail-block">
+              <span class="detail-label">Our Service</span>
+              <span class="detail-value">NRI Services</span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Duration</span>
+              <span class="detail-value">24/7</span>
+            </div>
+          </div>
+          <span class="service-name">NRI Services</span>
+          <p class="service-text">Fast payments with instant transfers, bills, and wallet convenience wrapped in a card design.</p>
+          <a class="link-sm" href="#">Explore <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <article class="bank-card">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="card-bank">DRUK PNB</span>
+            <span class="card-chip"></span>
+          </div>
+          <div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;7631</div>
+          <div class="card-details">
+            <div class="detail-block">
+              <span class="detail-label">Our Service</span>
+              <span class="detail-value">Personal</span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Timing</span>
+              <span class="detail-value">24/7</span>
+            </div>
+          </div>
+          <span class="service-name">Personal Banking Services</span>
+          <p class="service-text">Corporate banking network services designed for partners and high-volume settlements.</p>
+          <a class="link-sm" href="#">Explore <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <article class="bank-card">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="card-bank">DRUK PNB</span>
+            <span class="card-chip"></span>
+          </div>
+          <div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;5209</div>
+          <div class="card-details">
+            <div class="detail-block">
+              <span class="detail-label">Our Service</span>
+              <span class="detail-value">Ria</span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Duration</span>
+              <span class="detail-value">24/7</span>
+            </div>
+          </div>
+          <span class="service-name">Ria Remittance</span>
+          <p class="service-text">International money movement built with trusted global coverage and service-focused card styling.</p>
+          <a class="link-sm" href="#">Explore <i class="fas fa-arrow-right"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  
+    let bankProIndex = 0;
+
+    function nextBankProSlide(){
+      bankProIndex++;
+      if(bankProIndex >= bankProSlides.length){ bankProIndex = 0; }
+      showBankProSlide(bankProIndex);
+    }
+
+    let bankProInterval = setInterval(nextBankProSlide, 5000);
+
+    bankProDots.forEach((dot, index)=>{
+      dot.addEventListener("click", ()=>{
+        bankProIndex = index;
+        showBankProSlide(bankProIndex);
+        clearInterval(bankProInterval);
+        bankProInterval = setInterval(nextBankProSlide, 5000);
+      });
+    });
+
+    bankProClose.addEventListener("click", ()=>{
+      bankProWrapper.style.transition = "all 0.7s ease";
+      bankProWrapper.style.opacity = "0";
+      bankProWrapper.style.transform = "translateY(-100px)";
+      setTimeout(()=>{ bankProWrapper.style.display = "none"; }, 700);
+    });
+  </script>
+</body>
+</html>

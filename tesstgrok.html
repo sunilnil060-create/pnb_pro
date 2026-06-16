@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0a1729 0%, #1e2937 100%);
+        }
+        
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .app-card {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .news-card {
+            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .swiper-button-next,
+        .swiper-button-prev {
+            background: rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(10px);
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+        }
+        
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 18px;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+    
+    <section class="hero-bg min-h-screen py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- LEFT SIDE: App & Cards -->
+                <div class="space-y-12">
+                    <div>
+                        <h1 class="text-5xl lg:text-6xl font-semibold leading-tight tracking-tight">
+                            Modern Banking.<br>
+                            <span class="text-emerald-400">Built for You.</span>
+                        </h1>
+                        <p class="mt-6 text-xl text-zinc-400 max-w-md">
+                            Secure, fast, and intuitive digital banking experience with industry-leading protection.
+                        </p>
+                    </div>
+
+                    <!-- Mobile App Showcase -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold">Our Mobile App</h3>
+                        </div>
+                        
+                        <div class="swiper app-swiper rounded-[3rem] overflow-hidden border border-zinc-700/50">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide bg-zinc-900 p-4">
+                                    <img src="https://picsum.photos/id/1015/620/820" 
+                                         alt="Dashboard" class="rounded-3xl app-card">
+                                </div>
+                                <div class="swiper-slide bg-zinc-900 p-4">
+                                    <img src="https://picsum.photos/id/106/620/820" 
+                                         alt="Transfer" class="rounded-3xl app-card">
+                                </div>
+                                <div class="swiper-slide bg-zinc-900 p-4">
+                                    <img src="https://picsum.photos/id/201/620/820" 
+                                         alt="Investments" class="rounded-3xl app-card">
+                                </div>
+                                <div class="swiper-slide bg-zinc-900 p-4">
+                                    <img src="https://picsum.photos/id/237/620/820" 
+                                         alt="Cards" class="rounded-3xl app-card">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premium Cards -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-credit-card text-emerald-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold">Premium Cards</h3>
+                        </div>
+                        
+                        <div class="swiper cards-swiper">
+                            <div class="swiper-wrapper">
+                                <!-- Card 1 -->
+                                <div class="swiper-slide">
+                                    <div class="w-full max-w-md bg-gradient-to-br from-zinc-800 via-zinc-900 to-black rounded-3xl p-8 border border-zinc-700">
+                                        <div class="flex justify-between">
+                                            <span class="text-2xl font-bold tracking-wider">VISA</span>
+                                            <span class="text-emerald-400 text-xl">●●●●</span>
+                                        </div>
+                                        <div class="mt-12">
+                                            <p class="text-4xl font-mono tracking-[4px]">4242  ••••  ••••  8888</p>
+                                        </div>
+                                        <div class="mt-10 flex justify-between items-end">
+                                            <div>
+                                                <p class="text-sm text-zinc-400">Cardholder</p>
+                                                <p class="font-medium">PJ Sharma</p>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="text-xs text-zinc-400">Valid Thru</p>
+                                                <p class="font-medium">12/29</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Card 2 -->
+                                <div class="swiper-slide">
+                                    <div class="w-full max-w-md bg-gradient-to-br from-emerald-700 to-teal-800 rounded-3xl p-8">
+                                        <div class="flex justify-between">
+                                            <span class="text-2xl font-bold">Mastercard</span>
+                                        </div>
+                                        <div class="mt-12">
+                                            <p class="text-4xl font-mono tracking-[4px]">5555  ••••  ••••  9999</p>
+                                        </div>
+                                        <div class="mt-10 flex justify-between items-end">
+                                            <div>
+                                                <p class="text-sm text-teal-200">Cardholder</p>
+                                                <p class="font-medium">PJ Sharma</p>
+                                            </div>
+                                            <p class="text-teal-100 font-medium">Platinum</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: Latest News -->
+                <div>
+                    <div class="flex justify-between items-end mb-8">
+                        <h2 class="text-4xl font-semibold">Latest News</h2>
+                        <a href="#" class="text-emerald-400 hover:text-emerald-300 flex items-center gap-2 text-sm font-medium">
+                            All Updates <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="swiper news-swiper">
+                        <div class="swiper-wrapper">
+                            
+                            <div class="swiper-slide">
+                                <div class="news-card bg-zinc-900/80 backdrop-blur-xl border border-zinc-700 rounded-3xl p-10 h-full">
+                                    <div class="text-emerald-400 text-sm font-medium mb-2">INNOVATION • 1 DAY AGO</div>
+                                    <h3 class="text-2xl leading-tight font-semibold">
+                                        AI-Powered Fraud Detection Now Blocks 99.9% of Threats
+                                    </h3>
+                                    <p class="mt-6 text-zinc-400 leading-relaxed">
+                                        Our latest AI system provides real-time protection, giving customers unmatched security and peace of mind.
+                                    </p>
+                                    <div class="mt-8 text-xs text-zinc-500">Read more →</div>
+                                </div>
+                            </div>
+                            
+                            <div class="swiper-slide">
+                                <div class="news-card bg-zinc-900/80 backdrop-blur-xl border border-zinc-700 rounded-3xl p-10 h-full">
+                                    <div class="text-amber-400 text-sm font-medium mb-2">RATES • 3 DAYS AGO</div>
+                                    <h3 class="text-2xl leading-tight font-semibold">
+                                        Savings Account Rate Increased to 5.75%
+                                    </h3>
+                                    <p class="mt-6 text-zinc-400 leading-relaxed">
+                                        The highest savings rate in the country with zero fees and instant access to your funds.
+                                    </p>
+                                    <div class="mt-8 text-xs text-zinc-500">Learn more →</div>
+                                </div>
+                            </div>
+                            
+                            <div class="swiper-slide">
+                                <div class="news-card bg-zinc-900/80 backdrop-blur-xl border border-zinc-700 rounded-3xl p-10 h-full">
+                                    <div class="text-sky-400 text-sm font-medium mb-2">GLOBAL • MAY 15</div>
+                                    <h3 class="text-2xl leading-tight font-semibold">
+                                        Instant Transfers to 50+ Countries with Zero Hidden Fees
+                                    </h3>
+                                    <p class="mt-6 text-zinc-400 leading-relaxed">
+                                        Send money abroad instantly at real exchange rates with full transparency.
+                                    </p>
+                                    <div class="mt-8 text-xs text-zinc-500">Explore international banking →</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-pagination mt-10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // App Slider
+        new Swiper('.app-swiper', {
+            loop: true,
+            speed: 800,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            effect: "fade",
+            fadeEffect: { crossFade: true },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            }
+        });
+
+        // Cards Slider
+        new Swiper('.cards-swiper', {
+            loop: true,
+            speed: 700,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            slidesPerView: 1,
+            spaceBetween: 30,
+        });
+
+        // News Slider
+        new Swiper('.news-swiper', {
+            loop: true,
+            speed: 900,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            effect: "slide",
+        });
+    </script>
+</body>
+</html>

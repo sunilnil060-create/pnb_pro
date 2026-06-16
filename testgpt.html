@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modern Banking Hero</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --maroon: #7A1515;
+    --maroon-dark: #5A0E0E;
+    --maroon-mid: #8E1C1C;
+    --maroon-light: #A62020;
+    --saffron: #E8720C;
+    --saffron-light: #F4921E;
+    --saffron-pale: #FEF3E8;
+    --n100: #F5F2EF;
+    --n200: #EAE4DF;
+    --n300: #C9BFB8;
+    --white: #FFFFFF;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background: linear-gradient(180deg, var(--maroon-dark), #2f0e0e);
+    overflow:hidden;
+    color: var(--white);
+}
+
+/* MAIN SECTION */
+
+.hero{
+    width:100%;
+    height:100vh;
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    overflow:hidden;
+}
+
+/* LEFT SIDE */
+
+.left{
+    position:relative;
+    padding:70px 70px 70px 90px;
+    padding-right:520px;
+    overflow:visible;
+    background:
+    radial-gradient(circle at top left, rgba(232,114,12,0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(122,17,17,0.18), transparent 30%),
+    linear-gradient(180deg, var(--maroon-dark), var(--maroon));
+}
+
+/* GLOW */
+
+.glow{
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:linear-gradient(180deg, rgba(232,114,12,0.25), rgba(166,32,32,0.08));
+    filter:blur(140px);
+    opacity:.18;
+    border-radius:50%;
+    top:-200px;
+    left:-100px;
+    animation:floatGlow 10s ease-in-out infinite;
+}
+
+@keyframes floatGlow{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(40px);
+    }
+}
+
+/* CONTENT */
+
+.content{
+    position:relative;
+    z-index:2;
+    max-width:520px;
+}
+
+.tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 18px;
+    border-radius:50px;
+    background: var(--saffron-pale);
+    border:1px solid rgba(232,114,12,0.28);
+    color: var(--maroon-dark);
+    backdrop-filter:blur(10px);
+    margin-bottom:28px;
+    font-size:14px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background: var(--saffron);
+    box-shadow:0 0 15px rgba(232,114,12,0.35);
+}
+
+.content h1{
+    font-size:68px;
+    line-height:1.02;
+    letter-spacing:-0.03em;
+    font-weight:800;
+    margin-bottom:25px;
+    max-width:560px;
+}
+
+.content p{
+    color: rgba(245,242,239,0.88);
+    font-size:18px;
+    line-height:1.9;
+    margin-bottom:35px;
+    max-width:520px;
+    letter-spacing:0.01em;
+}
+
+.buttons{
+    display:flex;
+    gap:18px;
+}
+
+.btn{
+    padding:16px 28px;
+    border:none;
+    border-radius:18px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.primary{
+    background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+    color: var(--white);
+    box-shadow:0 15px 35px rgba(232,114,12,0.35);
+}
+
+.primary:hover{
+    transform:translateY(-4px);
+}
+
+.secondary{
+    background: rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+    color: var(--maroon-dark);
+}
+
+.secondary:hover{
+    background: rgba(255,255,255,0.14);
+}
+
+/* PHONE SHOWCASE */
+
+.showcase{
+    position:absolute;
+    right:40px;
+    top:50%;
+    transform:translateY(-50%);
+    width:420px;
+    height:760px;
+    overflow:visible;
+    padding-left: 16px;
+}
+
+/* MAIN PHONE */
+
+.phone{
+    position:absolute;
+    width:330px;
+    height:680px;
+    border-radius:45px;
+    overflow:hidden;
+    right:0;
+    top:20px;
+    background: linear-gradient(180deg, #210a0a, var(--maroon-dark));
+    border:1px solid rgba(255,255,255,0.12);
+    box-shadow:
+    0 40px 90px rgba(0,0,0,0.55),
+    inset 0 0 0 5px rgba(255,255,255,0.06);
+    z-index:2;
+}
+
+.phone::before{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:28px;
+    background: rgba(255,255,255,0.12);
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:30px;
+    z-index:10;
+}
+
+.slider{
+    width:100%;
+    height:100%;
+    display:flex;
+    transition:transform 1.2s cubic-bezier(.77,0,.18,1);
+}
+
+.slide{
+    min-width:100%;
+    height:100%;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* FLOATING CARD */
+
+.card,
+.hcard{
+    position:absolute;
+    width:380px;
+    background: linear-gradient(135deg, var(--maroon-light) 0%, var(--maroon-dark) 60%, #3A0A0A 100%);
+    border-radius: 22px;
+    padding: 30px;
+    color: var(--white);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    overflow: hidden;
+    animation:floatCard 5s ease-in-out infinite;
+    z-index:1;
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), z-index 0.28s var(--ease);
+}
+
+.hcard:hover{
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 48px 100px rgba(0,0,0,0.38);
+    z-index: 25;
+}
+
+.hcard-glow { position: absolute; top: -80px; right: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(232,114,12,0.18), transparent 70%); pointer-events: none; }
+.hcard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.hcard-bank { font-family: var(--font-body); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.04em; }
+.hcard-chip { width: 42px; height: 32px; background: linear-gradient(135deg, var(--saffron), var(--saffron-light)); border-radius: 6px; position: relative; overflow: hidden; }
+.chip-lines { position: absolute; inset: 4px; border: 1px solid rgba(0,0,0,0.2); border-radius: 3px; }
+.hcard-num { font-size: 1.1rem; letter-spacing: 0.2em; opacity: 0.75; margin-bottom: 28px; font-family: monospace; }
+.hcard-bottom { display: flex; align-items: flex-end; gap: 24px; }
+.hcard-lbl { display: block; font-size: 0.58rem; opacity: 0.55; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+.hcard-val { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em; }
+.hcard-network { margin-left: auto; font-style: italic; font-size: 1.5rem; font-weight: 900; opacity: 0.85; letter-spacing: -0.03em; }
+.hcard-shadow { position: absolute; bottom: -18px; left: 10%; width: 80%; height: 24px; background: rgba(0,0,0,0.35); filter: blur(18px); border-radius: 50%; }
+
+.card-top{
+    top:50px;
+    left:-30px;
+    z-index: 2;
+}
+
+.card-bottom{
+    top:310px;
+    left:-45px;
+    z-index: 1;
+    animation-delay:2s;
+}
+
+@keyframes floatCard{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-18px);
+    }
+}
+
+
+.chip{
+    width:55px;
+    height:40px;
+    border-radius:12px;
+    background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+    box-shadow: inset 0 2px 7px rgba(0,0,0,0.18);
+    margin-bottom:28px;
+}
+
+.card h3{
+    font-family:'Inter',sans-serif;
+    font-size:1.1rem;
+    margin-bottom:12px;
+    color: var(--saffron-pale);
+    letter-spacing: 0.04em;
+}
+
+.card p{
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.12em;
+    font-size:0.9rem;
+    text-transform: uppercase;
+}
+
+/* RIGHT SIDE */
+
+.right{
+    position:relative;
+    background: linear-gradient(135deg, #1C0808, var(--maroon));
+    padding:55px 40px;
+    overflow:hidden;
+}
+
+.right::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(transparent, rgba(255,255,255,0.05));
+    pointer-events:none;
+}
+
+.news-header{
+    position:relative;
+    z-index:2;
+    margin-bottom:35px;
+}
+
+.news-header h2{
+    font-size:44px;
+    margin-bottom:10px;
+}
+
+.news-header p{
+    color: rgba(245,242,239,0.8);
+    line-height:1.7;
+}
+
+/* INTERACTIVE NEWS SLIDER */
+
+.news-container{
+    position:relative;
+    height:calc(100vh - 180px);
+    overflow:hidden;
+    cursor:grab;
+    mask-image:linear-gradient(
+        to bottom,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+.news-track{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    user-select:none;
+}
+
+.news-card{
+    background: rgba(255,255,255,0.08);
+    border:1px solid rgba(232,114,12,0.18);
+    border-radius:28px;
+    padding:28px;
+    transition: .45s;
+    backdrop-filter:blur(10px);
+}
+
+.news-card:hover{
+    transform:translateY(-8px) scale(1.01);
+    background: rgba(255,255,255,0.16);
+    border-color: rgba(232,114,12,0.35);
+    box-shadow: 0 24px 60px rgba(122,17,17,0.18);
+    z-index: 5;
+}
+
+.news-date{
+    color: var(--saffron);
+    font-size:13px;
+    margin-bottom:15px;
+    letter-spacing:1px;
+}
+
+.news-card h3{
+    font-size:24px;
+    line-height:1.4;
+    margin-bottom:15px;
+}
+
+.news-card p{
+    color:#9aa8c7;
+    line-height:1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1300px){
+
+    .content h1{
+        font-size:56px;
+    }
+
+    .showcase{
+        transform:translateY(-50%) scale(.85);
+        right:0;
+    }
+}
+
+@media(max-width:1100px){
+
+    body{
+        overflow:auto;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        height:auto;
+    }
+
+    .left{
+        min-height:1100px;
+    }
+
+    .showcase{
+        left:50%;
+        transform:translateX(-50%) scale(.9);
+        top:340px;
+    }
+
+    .right{
+        min-height:900px;
+    }
+
+    .news-container{
+        height:700px;
+    }
+}
+
+@media(max-width:700px){
+
+    .left,
+    .right{
+        padding:30px;
+    }
+
+    .content h1{
+        font-size:42px;
+    }
+
+    .showcase{
+        width:100%;
+        transform:translateX(-50%) scale(.65);
+        top:260px;
+    }
+
+    .news-header h2{
+        font-size:34px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+        <div class="glow"></div>
+
+        <div class="content">
+
+            <div class="tag">
+                <div class="dot"></div>
+                Future of Digital Banking
+            </div>
+
+            <h1>
+                Smart Banking
+                For The
+                Modern World
+            </h1>
+
+            <p>
+                Experience seamless digital banking with AI-powered finance,
+                premium cards, instant transfers and beautifully designed mobile experiences.
+            </p>
+
+            <div class="buttons">
+                <button class="btn primary">Get Started</button>
+                <button class="btn secondary">Explore Features</button>
+            </div>
+
+        </div>
+
+        <!-- PHONE AREA -->
+
+        <div class="showcase">
+
+            <div class="hcard card-top" id="bankCard1">
+                <div class="hcard-glow"></div>
+                <div class="hcard-top">
+                    <span class="hcard-bank">DRUK PNB</span>
+                    <div class="hcard-chip">
+                        <div class="chip-lines"></div>
+                    </div>
+                </div>
+                <div class="hcard-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;2948</div>
+                <div class="hcard-bottom">
+                    <div>
+                        <span class="hcard-lbl">Card Holder</span>
+                        <span class="hcard-val">T. DORJI</span>
+                    </div>
+                    <div>
+                        <span class="hcard-lbl">Expires</span>
+                        <span class="hcard-val">11/28</span>
+                    </div>
+                    <span class="hcard-network">VISA</span>
+                </div>
+            </div>
+
+            <div class="hcard card-bottom" id="bankCard2">
+                <div class="hcard-glow"></div>
+                <div class="hcard-top">
+                    <span class="hcard-bank">DRUK PNB</span>
+                    <div class="hcard-chip">
+                        <div class="chip-lines"></div>
+                    </div>
+                </div>
+                <div class="hcard-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;7631</div>
+                <div class="hcard-bottom">
+                    <div>
+                        <span class="hcard-lbl">Card Holder</span>
+                        <span class="hcard-val">P. WANGMO</span>
+                    </div>
+                    <div>
+                        <span class="hcard-lbl">Expires</span>
+                        <span class="hcard-val">09/27</span>
+                    </div>
+                    <span class="hcard-network">VISA</span>
+                </div>
+            </div>
+
+            <div class="phone">
+
+                <div class="slider" id="slider">
+
+                    <div class="slide">
+                        <img src="C:\Users\HP\Desktop\PNB\PNB\images\1.jpg" />
+                    </div>
+
+                    <div class="slide">
+                        <img src="C:\Users\HP\Desktop\PNB\PNB\images\2.jpg" />
+                    </div>
+
+                    <div class="slide">
+                        <img src="C:\Users\HP\Desktop\PNB\PNB\images\3.webp" />
+                    </div>
+                     <div class="slide">
+                        <img src="C:\Users\HP\Desktop\PNB\PNB\images\4.webp" />
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+        <div class="news-header">
+            <h2>Latest Banking News</h2>
+            <p>
+                Drag with your mouse or scroll to explore the latest banking updates.
+            </p>
+        </div>
+
+        <div class="news-container" id="newsContainer">
+
+            <div class="news-track" id="newsTrack">
+
+                <div class="news-card">
+                    <div class="news-date">MAY 19, 2026</div>
+                    <h3>AI Banking Systems Reach New Security Milestone</h3>
+                    <p>
+                        Financial institutions are adopting next-generation AI security
+                        to prevent fraud and improve customer trust globally.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">MAY 18, 2026</div>
+                    <h3>Digital Payments Continue Massive Global Expansion</h3>
+                    <p>
+                        Mobile payment solutions are rapidly replacing traditional
+                        transactions across modern economies.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">MAY 17, 2026</div>
+                    <h3>New Banking Apps Focus On Personal Finance AI</h3>
+                    <p>
+                        Banking applications now provide AI-driven budgeting,
+                        savings prediction and intelligent insights.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">MAY 15, 2026</div>
+                    <h3>Smart Credit Cards Introduce Real-Time Protection</h3>
+                    <p>
+                        Premium cards now feature instant freeze controls,
+                        dynamic CVV protection and live transaction monitoring.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">MAY 13, 2026</div>
+                    <h3>Global Banks Invest Heavily In Fintech Innovation</h3>
+                    <p>
+                        Fintech partnerships are driving faster banking experiences
+                        and improving digital customer engagement.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+/* IMAGE SLIDER */
+
+const slider = document.getElementById("slider");
+
+let current = 0;
+
+setInterval(() => {
+
+    current++;
+
+    if(current > 2){
+        current = 0;
+    }
+
+    slider.style.transform = `translateX(-${current * 100}%)`;
+
+}, 4500);
+
+/* INTERACTIVE NEWS DRAG */
+
+const container = document.getElementById("newsContainer");
+const track = document.getElementById("newsTrack");
+
+let isDown = false;
+let startY;
+let scrollTop;
+
+container.addEventListener("mousedown", (e) => {
+
+    isDown = true;
+    container.style.cursor = "grabbing";
+
+    startY = e.pageY - container.offsetTop;
+    scrollTop = container.scrollTop;
+
+});
+
+container.addEventListener("mouseleave", () => {
+
+    isDown = false;
+    container.style.cursor = "grab";
+
+});
+
+container.addEventListener("mouseup", () => {
+
+    isDown = false;
+    container.style.cursor = "grab";
+
+});
+
+container.addEventListener("mousemove", (e) => {
+
+    if(!isDown) return;
+
+    e.preventDefault();
+
+    const y = e.pageY - container.offsetTop;
+    const walk = (y - startY) * 1.8;
+
+    container.scrollTop = scrollTop - walk;
+
+});
+
+/* SMOOTH AUTO SCROLL */
+
+let autoScroll = setInterval(() => {
+
+    container.scrollTop += 1;
+
+    if(
+        container.scrollTop + container.clientHeight >=
+        container.scrollHeight
+    ){
+        container.scrollTop = 0;
+    }
+
+}, 25);
+
+/* STOP AUTOSCROLL ON HOVER */
+
+container.addEventListener("mouseenter", () => {
+    clearInterval(autoScroll);
+});
+
+container.addEventListener("mouseleave", () => {
+
+    autoScroll = setInterval(() => {
+
+        container.scrollTop += 1;
+
+        if(
+            container.scrollTop + container.clientHeight >=
+            container.scrollHeight
+        ){
+            container.scrollTop = 0;
+        }
+
+    }, 25);
+
+});
+
+</script>
+
+</body>
+</html>

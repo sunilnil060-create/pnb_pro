@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Professional Banking Ads Banner</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#edf1f7;
+    font-family:Arial, Helvetica, sans-serif;
+    padding:30px;
+}
+
+/* ===================================
+   MAIN BANKING ADS SECTION
+=================================== */
+
+.bank-pro-ads-wrapper{
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.12);
+}
+
+/* SLIDER */
+
+.bank-pro-slider{
+    position:relative;
+    width:100%;
+    min-height:280px;
+    overflow:hidden;
+}
+
+/* EACH SLIDE */
+
+.bank-pro-slide{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:40px 50px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:
+        scale(1.03)
+        translateY(30px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s ease;
+
+    overflow:hidden;
+}
+
+/* ACTIVE */
+
+.bank-pro-slide.bank-pro-active{
+    opacity:1;
+    visibility:visible;
+
+    transform:
+        scale(1)
+        translateY(0);
+
+    z-index:5;
+}
+
+/* ===================================
+   SLIDE BACKGROUNDS
+=================================== */
+
+.bank-slide-one{
+    background:
+    linear-gradient(
+        90deg,
+        rgba(2,14,50,0.95),
+        rgba(8,22,90,0.88)
+    ),
+    url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.bank-slide-two{
+    background:
+    linear-gradient(
+        90deg,
+        rgba(84,0,110,0.92),
+        rgba(193,21,112,0.85)
+    ),
+    url('https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.bank-slide-three{
+    background:
+    linear-gradient(
+        90deg,
+        rgba(0,67,88,0.94),
+        rgba(0,119,182,0.88)
+    ),
+    url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* ===================================
+   LEFT CONTENT
+=================================== */
+
+.bank-pro-left{
+    width:58%;
+    color:#fff;
+    z-index:5;
+}
+
+.bank-pro-tag{
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:12px;
+    opacity:0.9;
+}
+
+.bank-pro-heading{
+    font-size:56px;
+    font-weight:800;
+    line-height:1.05;
+    margin-bottom:18px;
+}
+
+.bank-pro-subtext{
+    font-size:18px;
+    line-height:1.6;
+    max-width:650px;
+    opacity:0.95;
+}
+
+/* ===================================
+   RIGHT SIDE CARD
+=================================== */
+
+.bank-pro-right{
+    width:34%;
+    position:relative;
+    z-index:5;
+}
+
+.bank-pro-card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    padding:30px;
+    border-radius:24px;
+
+    color:#fff;
+}
+
+.bank-pro-card h3{
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.bank-pro-card p{
+    font-size:16px;
+    line-height:1.7;
+    margin-bottom:25px;
+    opacity:0.95;
+}
+
+/* BUTTON */
+
+.bank-pro-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:14px 28px;
+
+    background:#fff;
+    color:#c31570;
+
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+
+    border-radius:12px;
+
+    transition:0.35s ease;
+}
+
+.bank-pro-btn:hover{
+    transform:translateY(-4px);
+    background:#f3f3f3;
+}
+
+/* ===================================
+   SHINE EFFECT
+=================================== */
+
+.bank-pro-slide::before{
+    content:"";
+    position:absolute;
+
+    width:350px;
+    height:100%;
+
+    top:0;
+    left:-400px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.12),
+        transparent
+    );
+
+    transform:skewX(-20deg);
+
+    animation:bankShineMove 6s linear infinite;
+}
+
+@keyframes bankShineMove{
+
+    0%{
+        left:-400px;
+    }
+
+    100%{
+        left:140%;
+    }
+}
+
+/* ===================================
+   CLOSE BUTTON
+=================================== */
+
+.bank-pro-close{
+    position:absolute;
+    top:18px;
+    right:18px;
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.7);
+
+    background:transparent;
+    cursor:pointer;
+
+    z-index:50;
+
+    transition:0.4s ease;
+}
+
+.bank-pro-close::before,
+.bank-pro-close::after{
+    content:"";
+    position:absolute;
+
+    width:16px;
+    height:2px;
+
+    background:#fff;
+
+    top:50%;
+    left:50%;
+}
+
+.bank-pro-close::before{
+    transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+}
+
+.bank-pro-close::after{
+    transform:
+        translate(-50%, -50%)
+        rotate(-45deg);
+}
+
+.bank-pro-close:hover{
+    transform:rotate(180deg);
+    background:rgba(255,255,255,0.1);
+}
+
+/* ===================================
+   DOTS
+=================================== */
+
+.bank-pro-dots{
+    position:absolute;
+    bottom:18px;
+    left:50px;
+
+    display:flex;
+    gap:10px;
+
+    z-index:50;
+}
+
+.bank-pro-dot{
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.35);
+
+    cursor:pointer;
+
+    transition:0.35s ease;
+}
+
+.bank-pro-dot.bank-pro-dot-active{
+    background:#fff;
+    transform:scale(1.3);
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:992px){
+
+    .bank-pro-slide{
+        flex-direction:column;
+        align-items:flex-start;
+        justify-content:center;
+        gap:30px;
+    }
+
+    .bank-pro-left,
+    .bank-pro-right{
+        width:100%;
+    }
+
+    .bank-pro-heading{
+        font-size:42px;
+    }
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .bank-pro-slide{
+        padding:35px 25px 50px;
+    }
+
+    .bank-pro-heading{
+        font-size:32px;
+    }
+
+    .bank-pro-subtext{
+        font-size:16px;
+    }
+
+    .bank-pro-card{
+        padding:24px;
+    }
+
+    .bank-pro-card h3{
+        font-size:22px;
+    }
+
+    .bank-pro-dots{
+        left:25px;
+    }
+}
+
+@media(max-width:480px){
+
+    .bank-pro-slider{
+        min-height:520px;
+    }
+
+    .bank-pro-heading{
+        font-size:26px;
+    }
+
+    .bank-pro-subtext{
+        font-size:14px;
+    }
+
+    .bank-pro-btn{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===================================
+     BANKING ADS SECTION
+=================================== -->
+
+<section class="bank-pro-ads-wrapper">
+
+    <div class="bank-pro-slider">
+
+        <!-- SLIDE 1 -->
+
+        <div class="bank-pro-slide bank-slide-one bank-pro-active">
+
+            <div class="bank-pro-left">
+
+                <div class="bank-pro-tag">
+                    Digital Banking Conference 2026
+                </div>
+
+                <h1 class="bank-pro-heading">
+                    Where the Future of Banking Begins
+                </h1>
+
+                <p class="bank-pro-subtext">
+                    Experience next-generation banking innovation,
+                    AI-powered finance, and secure digital transformation
+                    for modern customers worldwide.
+                </p>
+
+            </div>
+
+            <div class="bank-pro-right">
+
+                <div class="bank-pro-card">
+
+                    <h3>Keynote Speakers</h3>
+
+                    <p>
+                        Learn from industry leaders shaping
+                        the future of financial technology,
+                        mobile banking, and cybersecurity.
+                    </p>
+
+                    <a href="#" class="bank-pro-btn">
+                        Learn More
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 2 -->
+
+        <div class="bank-pro-slide bank-slide-two">
+
+            <div class="bank-pro-left">
+
+                <div class="bank-pro-tag">
+                    Smart Mobile Banking
+                </div>
+
+                <h1 class="bank-pro-heading">
+                    Banking Made Faster & Safer
+                </h1>
+
+                <p class="bank-pro-subtext">
+                    Transfer money instantly, manage accounts,
+                    and experience seamless digital banking
+                    from anywhere at any time.
+                </p>
+
+            </div>
+
+            <div class="bank-pro-right">
+
+                <div class="bank-pro-card">
+
+                    <h3>New Banking App</h3>
+
+                    <p>
+                        Biometric login, instant notifications,
+                        and advanced fraud protection included.
+                    </p>
+
+                    <a href="#" class="bank-pro-btn">
+                        Download App
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 3 -->
+
+        <div class="bank-pro-slide bank-slide-three">
+
+            <div class="bank-pro-left">
+
+                <div class="bank-pro-tag">
+                    Secure Online Transfers
+                </div>
+
+                <h1 class="bank-pro-heading">
+                    Zero Fee Digital Transactions
+                </h1>
+
+                <p class="bank-pro-subtext">
+                    Send payments securely with real-time tracking,
+                    advanced encryption, and zero transfer fees.
+                </p>
+
+            </div>
+
+            <div class="bank-pro-right">
+
+                <div class="bank-pro-card">
+
+                    <h3>Limited Time Offer</h3>
+
+                    <p>
+                        Enjoy free online banking transactions
+                        and premium customer support this month.
+                    </p>
+
+                    <a href="#" class="bank-pro-btn">
+                        Get Started
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CLOSE BUTTON -->
+
+        <button
+            class="bank-pro-close"
+            id="bankProClose">
+        </button>
+
+        <!-- DOTS -->
+
+        <div class="bank-pro-dots">
+
+            <span class="bank-pro-dot bank-pro-dot-active"></span>
+
+            <span class="bank-pro-dot"></span>
+
+            <span class="bank-pro-dot"></span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const bankProSlides =
+document.querySelectorAll(".bank-pro-slide");
+
+const bankProDots =
+document.querySelectorAll(".bank-pro-dot");
+
+const bankProClose =
+document.getElementById("bankProClose");
+
+const bankProWrapper =
+document.querySelector(".bank-pro-ads-wrapper");
+
+let bankProIndex = 0;
+
+/* SHOW SLIDE */
+
+function showBankProSlide(index){
+
+    bankProSlides.forEach((slide)=>{
+        slide.classList.remove("bank-pro-active");
+    });
+
+    bankProDots.forEach((dot)=>{
+        dot.classList.remove("bank-pro-dot-active");
+    });
+
+    bankProSlides[index]
+    .classList.add("bank-pro-active");
+
+    bankProDots[index]
+    .classList.add("bank-pro-dot-active");
+}
+
+/* NEXT */
+
+function nextBankProSlide(){
+
+    bankProIndex++;
+
+    if(bankProIndex >= bankProSlides.length){
+        bankProIndex = 0;
+    }
+
+    showBankProSlide(bankProIndex);
+}
+
+/* AUTO SLIDE */
+
+let bankProInterval =
+setInterval(nextBankProSlide, 5000);
+
+/* DOT CLICK */
+
+bankProDots.forEach((dot, index)=>{
+
+    dot.addEventListener("click", ()=>{
+
+        bankProIndex = index;
+
+        showBankProSlide(bankProIndex);
+
+        clearInterval(bankProInterval);
+
+        bankProInterval =
+        setInterval(nextBankProSlide, 5000);
+
+    });
+
+});
+
+/* CLOSE BUTTON */
+
+bankProClose.addEventListener("click", ()=>{
+
+    bankProWrapper.style.transition =
+    "all 0.7s ease";
+
+    bankProWrapper.style.opacity = "0";
+
+    bankProWrapper.style.transform =
+    "translateY(-100px)";
+
+    setTimeout(()=>{
+
+        bankProWrapper.style.display = "none";
+
+    }, 700);
+
+});
+
+</script>
+
+</body>
+</html>
